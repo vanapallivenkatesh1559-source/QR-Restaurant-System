@@ -1,0 +1,14 @@
+/* Super Admin specific styles */
+
+.sidebar:not(.subadmin-sidebar) .sidebar-brand {
+  border-bottom: 1px solid #35445b;
+}
+
+.sidebar:not(.subadmin-sidebar) .sidebar-link.active {
+  border-left: 3px solid #e9bd6a;
+}
+
+.status-badge.inactive {
+  background: #fff0f0;
+  color: #cc5252;
+}

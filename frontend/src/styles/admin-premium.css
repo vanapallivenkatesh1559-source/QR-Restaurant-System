@@ -1,0 +1,447 @@
+.dashboard-layout {
+  --dash-navy: #102542;
+  --dash-navy-soft: #203b61;
+  --dash-gold: #c78720;
+  --dash-gold-soft: #fff3df;
+  --dash-ink: #192c49;
+  --dash-muted: #718096;
+  --dash-border: #e6ebf1;
+  --dash-surface: #fff;
+  color: var(--dash-ink);
+  background: #f8f9fb;
+}
+
+.dashboard-layout .dashboard-sidebar {
+  background: linear-gradient(180deg, #10233f 0%, #10213a 100%);
+}
+
+.dashboard-layout .dashboard-brand-mark {
+  width: 44px;
+  height: 44px;
+  color: #ffc24d;
+  background: rgba(255, 194, 77, 0.14);
+  border-color: rgba(255, 194, 77, 0.24);
+  border-radius: 13px;
+}
+
+.dashboard-layout .dashboard-brand-copy strong {
+  font-size: 16px;
+}
+
+.dashboard-layout .dashboard-nav-link {
+  min-height: 41px;
+  color: #cad3e0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.dashboard-layout .dashboard-nav-link.is-active {
+  color: #ffc24d;
+  background: linear-gradient(100deg, rgba(226, 156, 38, 0.24), rgba(226, 156, 38, 0.1));
+}
+
+.dashboard-layout .dashboard-nav-link.is-active::before {
+  display: none;
+}
+
+.dashboard-layout .dashboard-nav-link.is-active > svg {
+  color: #ffc24d;
+}
+
+.dashboard-layout .dashboard-header {
+  padding: 17px 28px 15px;
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.dashboard-layout .dashboard-header-title p {
+  color: #bd7c18;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.dashboard-layout .dashboard-header-title h1 {
+  color: #172c4b;
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.55px;
+}
+
+.dashboard-layout .dashboard-toolbar {
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.dashboard-layout .dashboard-search,
+.dashboard-layout .dashboard-select-wrap {
+  height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border-color: #e0e6ee;
+  border-radius: 9px;
+  box-shadow: 0 2px 6px rgba(27, 43, 64, 0.025);
+}
+
+.dashboard-layout .dashboard-search input,
+.dashboard-layout .dashboard-select-wrap select {
+  font-size: 12px;
+}
+
+.dashboard-layout .dashboard-date-select select {
+  max-width: 125px;
+}
+
+.dashboard-layout .dashboard-content {
+  padding: 23px 26px 30px;
+}
+
+.dashboard-layout .dashboard-create-order {
+  min-height: 40px;
+  color: #fff;
+  background: #142a4c;
+  border-color: #142a4c;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.dashboard-layout .dashboard-create-order:hover {
+  background: #203e69;
+}
+
+.dashboard-layout .dashboard-content > .qr-management-page,
+.dashboard-layout .dashboard-content > .food-page,
+.dashboard-layout .dashboard-content > .food-category-page,
+.dashboard-layout .dashboard-content > .orders-page,
+.dashboard-layout .dashboard-content > .kitchen-page,
+.dashboard-layout .dashboard-content > .tm-page,
+.dashboard-layout .dashboard-content > .reviews-page,
+.dashboard-layout .dashboard-content > .payments-page,
+.dashboard-layout .dashboard-content > .offers-page,
+.dashboard-layout .dashboard-content > .employees-page,
+.dashboard-layout .dashboard-content > .customers-page,
+.dashboard-layout .dashboard-content > .system-settings-page,
+.dashboard-layout .dashboard-content > .subadmin-payments-page {
+  min-height: 0;
+  padding: 0;
+  color: #26374f;
+  background: transparent;
+  font-family: inherit;
+}
+
+.dashboard-layout .dashboard-content .qr-page-heading,
+.dashboard-layout .dashboard-content .food-page-header,
+.dashboard-layout .dashboard-content .food-category-heading,
+.dashboard-layout .dashboard-content .orders-heading,
+.dashboard-layout .dashboard-content .kitchen-page-header,
+.dashboard-layout .dashboard-content .tm-page-header,
+.dashboard-layout .dashboard-content .reviews-page-header,
+.dashboard-layout .dashboard-content .payments-page-header,
+.dashboard-layout .dashboard-content .offers-page-header,
+.dashboard-layout .dashboard-content .employees-page-header,
+.dashboard-layout .dashboard-content .customers-heading,
+.dashboard-layout .dashboard-content .system-settings-header,
+.dashboard-layout .dashboard-content .subadmin-dashboard-header,
+.dashboard-layout .dashboard-content .page-heading {
+  margin-bottom: 22px;
+}
+
+.dashboard-layout .dashboard-content .qr-page-heading h1,
+.dashboard-layout .dashboard-content .food-heading h1,
+.dashboard-layout .dashboard-content .food-category-title h2,
+.dashboard-layout .dashboard-content .orders-heading h2,
+.dashboard-layout .dashboard-content .kitchen-page-title h1,
+.dashboard-layout .dashboard-content .tm-page-header h1,
+.dashboard-layout .dashboard-content .reviews-page-title h1,
+.dashboard-layout .dashboard-content .payments-header-content h1,
+.dashboard-layout .dashboard-content .offers-page-title h1,
+.dashboard-layout .dashboard-content .employees-page-header h1,
+.dashboard-layout .dashboard-content .customers-heading h2,
+.dashboard-layout .dashboard-content .system-settings-title h1,
+.dashboard-layout .dashboard-content .subadmin-dashboard-header h2,
+.dashboard-layout .dashboard-content .page-heading h1 {
+  color: #182e4d;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.65px;
+}
+
+.dashboard-layout .dashboard-content .qr-page-heading p,
+.dashboard-layout .dashboard-content .food-heading p,
+.dashboard-layout .dashboard-content .food-category-title p,
+.dashboard-layout .dashboard-content .orders-heading p,
+.dashboard-layout .dashboard-content .kitchen-page-title p,
+.dashboard-layout .dashboard-content .tm-page-header p,
+.dashboard-layout .dashboard-content .reviews-page-title p,
+.dashboard-layout .dashboard-content .payments-header-content p,
+.dashboard-layout .dashboard-content .offers-page-title p,
+.dashboard-layout .dashboard-content .employees-page-header p,
+.dashboard-layout .dashboard-content .customers-heading p,
+.dashboard-layout .dashboard-content .system-settings-title p,
+.dashboard-layout .dashboard-content .page-heading p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.dashboard-layout .dashboard-content .qr-heading-label,
+.dashboard-layout .dashboard-content .tm-eyebrow,
+.dashboard-layout .dashboard-content .orders-page-label,
+.dashboard-layout .dashboard-content .customers-eyebrow {
+  color: #bd7c18;
+}
+
+.dashboard-layout .dashboard-content .qr-stat-card,
+.dashboard-layout .dashboard-content .food-stat-card,
+.dashboard-layout .dashboard-content .food-category-stat-card,
+.dashboard-layout .dashboard-content .order-stat-card,
+.dashboard-layout .dashboard-content .kitchen-stat-card,
+.dashboard-layout .dashboard-content .tm-stat-card,
+.dashboard-layout .dashboard-content .review-stat-card,
+.dashboard-layout .dashboard-content .payment-stat-card,
+.dashboard-layout .dashboard-content .offer-stat-card,
+.dashboard-layout .dashboard-content .employee-stat-card,
+.dashboard-layout .dashboard-content .customer-stat-card,
+.dashboard-layout .dashboard-content .subadmin-kpi-card,
+.dashboard-layout .dashboard-content .subadmin-status-card,
+.dashboard-layout .dashboard-content .subadmin-menu-stat {
+  border-color: #e6ebf1;
+  border-radius: 13px;
+  box-shadow: 0 7px 20px rgba(24, 44, 73, 0.055);
+}
+
+.dashboard-layout .dashboard-content .qr-content-card,
+.dashboard-layout .dashboard-content .food-table-card,
+.dashboard-layout .dashboard-content .food-category-table-card,
+.dashboard-layout .dashboard-content .orders-table-card,
+.dashboard-layout .dashboard-content .kitchen-order-card,
+.dashboard-layout .dashboard-content .tm-panel,
+.dashboard-layout .dashboard-content .reviews-table-card,
+.dashboard-layout .dashboard-content .payment-filters-card,
+.dashboard-layout .dashboard-content .payment-table-card,
+.dashboard-layout .dashboard-content .offers-table-card,
+.dashboard-layout .dashboard-content .employees-content-card,
+.dashboard-layout .dashboard-content .customers-content,
+.dashboard-layout .dashboard-content .content-card,
+.dashboard-layout .dashboard-content .form-card,
+.dashboard-layout .dashboard-content .settings-section,
+.dashboard-layout .dashboard-content .subadmin-panel {
+  border-color: #e6ebf1;
+  border-radius: 14px;
+  box-shadow: 0 7px 22px rgba(24, 44, 73, 0.055);
+}
+
+.dashboard-layout .dashboard-content .qr-primary-btn,
+.dashboard-layout .dashboard-content .food-primary-btn,
+.dashboard-layout .dashboard-content .food-category-primary-btn,
+.dashboard-layout .dashboard-content .orders-export-btn,
+.dashboard-layout .dashboard-content .tm-btn-primary,
+.dashboard-layout .dashboard-content .reviews-export-btn,
+.dashboard-layout .dashboard-content .payments-export-btn,
+.dashboard-layout .dashboard-content .offers-primary-btn,
+.dashboard-layout .dashboard-content .employee-btn.primary,
+.dashboard-layout .dashboard-content .customer-btn.primary,
+.dashboard-layout .dashboard-content .settings-primary-btn,
+.dashboard-layout .dashboard-content .primary-btn {
+  color: #fff;
+  background: #142a4c;
+  border-color: #142a4c;
+  border-radius: 9px;
+  box-shadow: 0 5px 13px rgba(20, 42, 76, 0.13);
+}
+
+.dashboard-layout .dashboard-content .qr-primary-btn:hover,
+.dashboard-layout .dashboard-content .food-primary-btn:hover,
+.dashboard-layout .dashboard-content .food-category-primary-btn:hover,
+.dashboard-layout .dashboard-content .orders-export-btn:hover,
+.dashboard-layout .dashboard-content .tm-btn-primary:hover,
+.dashboard-layout .dashboard-content .offers-primary-btn:hover,
+.dashboard-layout .dashboard-content .employee-btn.primary:hover,
+.dashboard-layout .dashboard-content .customer-btn.primary:hover,
+.dashboard-layout .dashboard-content .settings-primary-btn:hover,
+.dashboard-layout .dashboard-content .primary-btn:hover {
+  color: #fff;
+  background: #203e69;
+  border-color: #203e69;
+}
+
+.dashboard-layout .dashboard-content select,
+.dashboard-layout .dashboard-content input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-layout .dashboard-content textarea {
+  accent-color: #c78720;
+}
+
+.dashboard-layout .dashboard-content select:focus-visible,
+.dashboard-layout .dashboard-content input:focus-visible,
+.dashboard-layout .dashboard-content textarea:focus-visible {
+  outline: 3px solid rgba(66, 126, 203, 0.2);
+  outline-offset: 1px;
+}
+
+.dashboard-layout .dashboard-content table thead th {
+  color: #52647f;
+  background: #f0f3f9;
+  border-color: #e6ebf2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.dashboard-layout .dashboard-content table tbody td {
+  border-color: #edf0f4;
+}
+
+.dashboard-layout .dashboard-content table tbody tr:hover {
+  background: #f7f9fd;
+}
+
+.subadmin-dashboard-layout {
+  --dash-navy: #102542;
+  --dash-navy-soft: #203b61;
+  --dash-gold: #c78720;
+  --dash-gold-soft: #fff3df;
+  background: #f8f9fb;
+}
+
+.subadmin-dashboard-layout .dashboard-sidebar {
+  background: linear-gradient(180deg, #10233f 0%, #10213a 100%);
+}
+
+.subadmin-dashboard-layout .dashboard-brand-mark {
+  color: #ffc24d;
+  background: rgba(255, 194, 77, 0.14);
+  border-color: rgba(255, 194, 77, 0.24);
+}
+
+.subadmin-dashboard-layout .dashboard-nav-link.is-active {
+  color: #ffc24d;
+  background: linear-gradient(100deg, rgba(226, 156, 38, 0.24), rgba(226, 156, 38, 0.1));
+}
+
+.subadmin-dashboard-layout .dashboard-nav-link.is-active::before {
+  display: none;
+}
+
+.subadmin-dashboard-layout .dashboard-nav-link.is-active > svg,
+.subadmin-dashboard-layout .dashboard-header-title p {
+  color: #ffc24d;
+}
+
+.subadmin-dashboard-layout .dashboard-create-order {
+  background: #142a4c;
+  border-color: #142a4c;
+}
+
+.subadmin-dashboard-layout .dashboard-create-order:hover {
+  background: #203e69;
+}
+
+.subadmin-dashboard-layout .subadmin-orders-link,
+.subadmin-dashboard-layout .subadmin-text-action,
+.subadmin-dashboard-layout .subadmin-seller-rank {
+  color: #bd7c18;
+}
+
+.subadmin-dashboard-layout .subadmin-demo-banner,
+.subadmin-dashboard-layout .subadmin-demo-period {
+  color: #765d37;
+  background: #fff7e9;
+  border-color: #f1e3c8;
+}
+
+@media (max-width: 780px) {
+  .dashboard-layout .dashboard-header {
+    padding: 13px 16px;
+  }
+
+  .dashboard-layout .dashboard-content {
+    padding: 17px 16px 24px;
+  }
+
+  .dashboard-layout .dashboard-header-title h1 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard-layout .dashboard-content {
+    padding: 14px 12px 20px;
+  }
+
+  .dashboard-layout .dashboard-content .qr-page-heading h1,
+  .dashboard-layout .dashboard-content .food-heading h1,
+  .dashboard-layout .dashboard-content .food-category-title h2,
+  .dashboard-layout .dashboard-content .orders-heading h2,
+  .dashboard-layout .dashboard-content .kitchen-page-title h1,
+  .dashboard-layout .dashboard-content .tm-page-header h1,
+  .dashboard-layout .dashboard-content .reviews-page-title h1,
+  .dashboard-layout .dashboard-content .payments-header-content h1,
+  .dashboard-layout .dashboard-content .offers-page-title h1,
+  .dashboard-layout .dashboard-content .employees-page-header h1,
+  .dashboard-layout .dashboard-content .customers-heading h2,
+  .dashboard-layout .dashboard-content .system-settings-title h1,
+  .dashboard-layout .dashboard-content .subadmin-dashboard-header h2,
+  .dashboard-layout .dashboard-content .page-heading h1 {
+    font-size: 21px;
+  }
+}
+
+.subadmin-dashboard-layout .dashboard-content p,
+.subadmin-dashboard-layout .dashboard-content small,
+.subadmin-dashboard-layout .dashboard-content label,
+.subadmin-dashboard-layout .dashboard-content button,
+.subadmin-dashboard-layout .dashboard-content select,
+.subadmin-dashboard-layout .dashboard-content span,
+.subadmin-dashboard-layout .dashboard-content table tbody td {
+  font-size: 12px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-kpi-head,
+.subadmin-dashboard-layout .dashboard-content .subadmin-orders-link {
+  font-size: 12px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-panel-heading h2 {
+  font-size: 14px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-dashboard-footer {
+  font-size: 11px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .floor-table-state {
+  font-size: 9px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-order-status {
+  font-size: 10px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-seller-rank {
+  font-size: 10px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-seller-meta > span {
+  font-size: 10px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-demo-period {
+  font-size: 10px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .subadmin-text-action {
+  font-size: 13px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .floor-table-title strong,
+.subadmin-dashboard-layout .dashboard-content .subadmin-seller-name strong,
+.subadmin-dashboard-layout .dashboard-content .subadmin-orders-table td strong {
+  font-size: 12px;
+}
+
+.subadmin-dashboard-layout .dashboard-content .floor-table-meta,
+.subadmin-dashboard-layout .dashboard-content .subadmin-orders-table th {
+  font-size: 11px;
+}
+
+.subadmin-dashboard-layout .dashboard-content table thead th {
+  font-size: 11px;
+}

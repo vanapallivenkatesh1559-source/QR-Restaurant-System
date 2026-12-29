@@ -1,0 +1,24 @@
+/* Sub Admin specific styles */
+
+.subadmin-sidebar {
+  background: #173b34;
+}
+
+.subadmin-sidebar .sidebar-link:hover,
+.subadmin-sidebar .sidebar-link.active {
+  background: #285449;
+  color: #a9e0bd;
+}
+
+.subadmin-sidebar .sidebar-brand {
+  color: #a9e0bd;
+  border-bottom: 1px solid #315b4e;
+}
+
+.subadmin-sidebar .sidebar-brand span {
+  color: #a9e0bd;
+}
+
+.subadmin-sidebar .sidebar-link.active {
+  border-left: 3px solid #a9e0bd;
+}
