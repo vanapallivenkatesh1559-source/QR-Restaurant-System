@@ -125,7 +125,7 @@ const SubAdminOrderManagement = lazy(
 // ==================================
 
 const Payments = lazy(
-  () => import("./pages/superadmin/payments/Payments")
+  () => import("./pages/superadmin/Payments/Payments")
 );
 
 const SubAdminPayments = lazy(
