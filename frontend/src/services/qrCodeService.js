@@ -52,37 +52,16 @@ const getEndpoint = () =>
   getSession().isSuperAdmin ? "/super-admin" : "/sub-admin";
 
 export const getCustomerMenuUrl = (qr) => {
-  const currentOrigin = window.location.origin;
-  let sourceUrl = new URL(currentOrigin);
-
-  if (qr.menuUrl) {
-    try {
-      const candidate = new URL(qr.menuUrl, currentOrigin);
-
-      if (["http:", "https:"].includes(candidate.protocol)) {
-        sourceUrl = candidate;
-      } else {
-        console.error("QR menu URL must use HTTP or HTTPS.", qr.menuUrl);
-      }
-    } catch (error) {
-      console.error("Unable to parse QR menu URL.", error);
-    }
-  }
-
-  const menuUrl = new URL("/menu", sourceUrl.origin);
-  const token =
-    qr.qrToken ||
-    qr.token ||
-    sourceUrl.searchParams.get("qr") ||
-    "";
+  const menuUrl = new URL("/menu", window.location.origin);
+  const token = qr.qrToken || qr.token || "";
 
   menuUrl.searchParams.set(
     "restaurant",
-    String(qr.restaurantId || sourceUrl.searchParams.get("restaurant") || "")
+    String(qr.restaurantId || "")
   );
   menuUrl.searchParams.set(
     "table",
-    String(qr.tableNumber || sourceUrl.searchParams.get("table") || "")
+    String(qr.tableNumber || "")
   );
   menuUrl.searchParams.set("qr", token);
 

@@ -63,6 +63,46 @@ const generateQRImage = async (url, width = 500) => {
   });
 };
 
+const sendWhatsAppOrderConfirmation = async (order) => {
+  if (!order.whatsappOptIn) {
+    return { status: "not_requested" };
+  }
+
+  if (order.whatsappNotificationStatus !== "pending") {
+    return { status: order.whatsappNotificationStatus };
+  }
+
+  let result;
+  try {
+    result = await whatsappService.sendOrderConfirmation(order);
+  } catch (error) {
+    console.error(
+      "Unexpected WhatsApp order confirmation error:",
+      error.message
+    );
+    result = {
+      status: "failed",
+      errorCode: "unexpected_error",
+    };
+  }
+
+  order.whatsappNotificationStatus = result.status;
+  order.whatsappMessageId = result.messageId || "";
+  order.whatsappNotificationErrorCode = result.errorCode || "";
+
+  try {
+    await order.save();
+    return { status: result.status };
+  } catch (error) {
+    console.error(
+      "Unable to save WhatsApp notification status for order:",
+      error.message
+    );
+    order.whatsappNotificationStatus = "status_unavailable";
+    return { status: "status_unavailable" };
+  }
+};
+
 // ==========================================
 // GENERATE QR CODE
 // ==========================================
@@ -693,36 +733,12 @@ exports.createQROrder = async (req, res) => {
       status: order.whatsappNotificationStatus,
     };
 
-    if (hasWhatsAppOptIn) {
-      let result;
-      try {
-        result = await whatsappService.sendOrderConfirmation(order);
-      } catch (error) {
-        console.error(
-          "Unexpected WhatsApp order confirmation error:",
-          error.message
-        );
-        result = {
-          status: "failed",
-          errorCode: "unexpected_error",
-        };
-      }
-
-      order.whatsappNotificationStatus = result.status;
-      order.whatsappMessageId = result.messageId || "";
-      order.whatsappNotificationErrorCode = result.errorCode || "";
-      whatsappNotification = { status: result.status };
-
-      try {
-        await order.save();
-      } catch (error) {
-        console.error(
-          "Unable to save WhatsApp notification status for order:",
-          error.message
-        );
-        order.whatsappNotificationStatus = "status_unavailable";
-        whatsappNotification.status = "status_unavailable";
-      }
+    if (
+      hasWhatsAppOptIn &&
+      selectedPaymentMethod !== "Online"
+    ) {
+      whatsappNotification =
+        await sendWhatsAppOrderConfirmation(order);
     }
 
     return res.status(201).json({
@@ -871,10 +887,15 @@ exports.verifyQROrderPayment = async (req, res) => {
       });
     }
 
+    const whatsappNotification = order.whatsappOptIn
+      ? await sendWhatsAppOrderConfirmation(order)
+      : { status: "not_requested" };
+
     return res.status(200).json({
       success: true,
       message: "Payment verified successfully.",
       order,
+      whatsappNotification,
     });
   } catch (error) {
     console.error("Razorpay Payment Verification Error:", error);

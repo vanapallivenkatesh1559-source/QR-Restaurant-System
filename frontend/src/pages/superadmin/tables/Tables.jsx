@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 
 import {
   Armchair,
@@ -25,6 +26,7 @@ import {
 } from "../../../services/tableService";
 import {
   createQrCode,
+  getCustomerMenuUrl,
   getQrCodes,
 } from "../../../services/qrCodeService";
 import { getRestaurants } from "../../../services/restaurantService";
@@ -507,10 +509,11 @@ export default function Tables() {
                             aria-label={`View QR code for table ${table.tableNumber}`}
                             title="View QR code"
                           >
-                            <img
-                              src={qrCode.qrImage}
-                              alt=""
-                              loading="lazy"
+                            <QRCodeSVG
+                              value={getCustomerMenuUrl(qrCode)}
+                              size={42}
+                              level="H"
+                              includeMargin
                             />
                           </button>
                         ) : (
