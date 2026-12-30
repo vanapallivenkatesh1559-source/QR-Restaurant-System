@@ -12,8 +12,10 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./Login.css";
 
+// Production API configuration
 const configuredApiUrl = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  import.meta.env.VITE_API_URL ||
+  "https://qr-restaurant-system-56u5.onrender.com"
 ).replace(/\/+$/, "");
 
 const API_BASE_URL = configuredApiUrl.endsWith("/api")
@@ -43,36 +45,50 @@ export default function Login() {
       : "/sub-admins/login";
 
     try {
-      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          password,
-        }),
-      });
+      console.log("Connecting to login API:", API_BASE_URL);
 
-      const result = await response.json();
+      const response = await fetch(
+        `${API_BASE_URL}${endpoint}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password,
+          }),
+        }
+      );
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(
+          `Server returned an invalid response (${response.status}).`
+        );
+      }
 
       console.log("Authentication response:", {
         status: response.status,
         success: result.success,
         message: result.message,
         hasToken: Boolean(result.token),
-        hasUser: Boolean(
-          isSuperAdmin ? result.admin : result.subAdmin
-        ),
         role,
       });
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Login failed.");
+        throw new Error(
+          result.message || "Login failed. Please check your credentials."
+        );
       }
 
       if (!result.token) {
-        throw new Error("Authentication token was not returned.");
+        throw new Error(
+          "Authentication token was not returned by the server."
+        );
       }
 
       const userData = isSuperAdmin
@@ -80,7 +96,9 @@ export default function Login() {
         : result.subAdmin;
 
       if (!userData) {
-        throw new Error("User details were not returned by the server.");
+        throw new Error(
+          "User details were not returned by the server."
+        );
       }
 
       const normalizedUser = {
@@ -96,9 +114,19 @@ export default function Login() {
           : "/subadmin/dashboard",
         { replace: true }
       );
+
     } catch (err) {
       console.error("Login Error:", err);
-      setError(err.message || "Unable to log in.");
+
+      if (err instanceof TypeError) {
+        setError(
+          "Unable to connect to the server. Please check your API URL, backend status, and CORS settings."
+        );
+      } else {
+        setError(
+          err.message || "Unable to log in. Please try again."
+        );
+      }
     } finally {
       setSubmitting(false);
     }
@@ -106,6 +134,7 @@ export default function Login() {
 
   return (
     <div className="login-page">
+      {/* Left Visual Section */}
       <section className="login-visual">
         <div className="login-brand">
           <span className="login-brand-icon">
@@ -147,6 +176,7 @@ export default function Login() {
         </div>
       </section>
 
+      {/* Right Login Section */}
       <main className="login-panel">
         <div className="login-card">
           <div className="login-logo">
@@ -159,12 +189,13 @@ export default function Login() {
 
           <div className="login-heading">
             <h2>Welcome back</h2>
+
             <p className="login-description">
               Select your account type and sign in.
             </p>
           </div>
 
-          {/* Account Type */}
+          {/* Account Type Selection */}
           <div className="login-role-selection">
             <button
               type="button"
@@ -197,13 +228,20 @@ export default function Login() {
 
           <div className="login-heading">
             <p className="login-description">
-              Sign in with your {isSuperAdminLabel(role)} credentials.
+              Sign in with your{" "}
+              {isSuperAdminLabel(role)} credentials.
             </p>
           </div>
 
-          <form className="login-form" onSubmit={handleSubmit}>
+          {/* Login Form */}
+          <form
+            className="login-form"
+            onSubmit={handleSubmit}
+          >
             <div className="login-field">
-              <label htmlFor="email">Email address</label>
+              <label htmlFor="email">
+                Email address
+              </label>
 
               <div className="login-input">
                 <Mail size={18} />
@@ -221,7 +259,9 @@ export default function Login() {
             </div>
 
             <div className="login-field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">
+                Password
+              </label>
 
               <div className="login-input">
                 <Lock size={18} />
@@ -238,18 +278,25 @@ export default function Login() {
               </div>
             </div>
 
+            {/* Error Message */}
             {error && (
-              <div className="login-error" role="alert">
+              <div
+                className="login-error"
+                role="alert"
+              >
                 {error}
               </div>
             )}
 
+            {/* Submit Button */}
             <button
               type="submit"
               className="login-submit"
               disabled={submitting}
             >
-              {submitting ? "Signing in..." : "Sign In"}
+              {submitting
+                ? "Signing in..."
+                : "Sign In"}
             </button>
           </form>
 
@@ -263,5 +310,7 @@ export default function Login() {
 }
 
 function isSuperAdminLabel(role) {
-  return role === "super_admin" ? "Super Admin" : "Sub Admin";
+  return role === "super_admin"
+    ? "Super Admin"
+    : "Sub Admin";
 }
